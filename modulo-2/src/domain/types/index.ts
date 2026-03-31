@@ -49,6 +49,11 @@ export function gerarRelatorio (estado: EstadoMatricula): string {
 
         case "FINALIZADA":
             return `Matrícula finalizada. Nota média: ${estado.notaMedia.toFixed(2)}`
+        //VERIFICAÇÃO EXAUSTIVA ADD A SEGUIR:
+        default:
+            //Se um dia surgir por exemplo estado de "TRANSFERIDA" e não for tratado (com case), o compilador vai gritar aqui. Parece que o _ vem antes da palavra referente a tratar isso.
+            const _exaustivo: never = estado;
+            throw new Error(`Estado não tratado: ${JSON.stringify(_exaustivo)}`);
 
     }
 }
